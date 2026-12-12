@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<title>在线库存</title>
+<h1>在线库存</h1>
+<p id="state" role="status">连接中</p>
+<ol id="events"></ol>
+<button id="restart">断开并重连</button>
+<script>
+const out=document.querySelector('#events');
+const info=document.querySelector('#state');
+let socket;
+function connect(){
+  const ws=new WebSocket('ws://127.0.0.1:8332/live');
+  socket=ws;
+  ws.onopen=()=>{
+    info.textContent='已连接';
+    ws.send('snapshot');
+  };
+  ws.onmessage=e=>{
+    const data=JSON.parse(e.data);
+    const item=document.createElement('li');
+    item.textContent='版本 '+data.version+'，余量 '+data.left;
+    out.append(item);
+  };
+  ws.onclose=()=>{if(socket===ws) info.textContent='连接断开，最后记录可能已过期'};
+}
+document.querySelector('#restart').onclick=()=>{socket.close();connect()};
+connect();
+</script></html>

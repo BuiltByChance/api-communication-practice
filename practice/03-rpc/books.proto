@@ -1,0 +1,13 @@
+syntax = "proto3";
+package books.v1;
+message Lookup { string id = 1; }
+message Book {
+  string id = 1;
+  string title = 2;
+  reserved 3;
+  optional uint32 available = 4;
+}
+service Catalog {
+  rpc Get (Lookup) returns (Book);
+  rpc Watch (Lookup) returns (stream Book);
+}

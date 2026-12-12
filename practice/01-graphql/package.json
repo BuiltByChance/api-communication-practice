@@ -1,0 +1,1 @@
+{"name":"books-graphql","private":true,"scripts":{"test":"node demo.mjs"},"dependencies":{"graphql":"16.15.0"}}

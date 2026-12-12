@@ -1,0 +1,1 @@
+{"name":"books-events","private":true,"scripts":{"start":"node server.mjs","test":"node send.mjs"},"dependencies":{"ws":"8.23.2"}}
