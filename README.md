@@ -4,9 +4,9 @@
 
 **准备**　Node.js 24 与 npm，用于 GraphQL、WebSocket 和 HTTP/2。Python 3.11 至 3.13 用于 gRPC。首次安装依赖需要联网。
 
-[下载源码与笔记 ZIP](https://github.com/BuiltByChance/api-communication-practice/archive/refs/heads/main.zip)　·　[按词查找](practice/index.md)　·　[闭卷自测](practice/quiz.md)　·　[离线阅读](https://github.com/BuiltByChance/api-communication-practice/raw/refs/heads/main/workshop.html)　·　[18 个专题总目录](https://github.com/BuiltByChance/web-protocols-review/blob/main/WORKSHOPS.md)
+[下载源码与笔记 ZIP](https://github.com/BuiltByChance/api-communication-practice/archive/refs/heads/main.zip)　·　[首次运行指南](https://github.com/BuiltByChance/web-protocols-review/blob/main/GETTING_STARTED.md)　·　[按词查找](practice/index.md)　·　[闭卷自测](practice/quiz.md)　·　[离线阅读](https://github.com/BuiltByChance/api-communication-practice/raw/refs/heads/main/workshop.html)　·　[18 个专题总目录](https://github.com/BuiltByChance/web-protocols-review/blob/main/WORKSHOPS.md)
 
-**3 章 · 9 个条目 · 9 道分项练习与对应解法 · 1 项综合验收**
+**3 章 · 9 个条目 · 9 道分项练习与对应解法 · 1 道改错挑战 · 1 项综合验收**
 
 ## 第一次动手
 
@@ -15,6 +15,12 @@
 `npm install --ignore-scripts`，再执行 `npm test`
 
 **通过条件**　检查正常、缺失、错误字段和部分成功。最后余量为零。
+
+## 改错挑战
+
+**[订阅刚刚显示有货，怎么又变回了售罄](practice/challenge/README.md)**　让同一书目的全量库存快照抵御重投和乱序，区分回调确认与页面更新。
+
+在 `practice/challenge` 中先运行检查，观察失败再改代码。初始版本故意保留问题。Node.js 24。已验证初始实现触发失败，参考实现通过同一套 5 项检查。
 
 ## 把查询、在线通知、服务器回调和内部调用连起来
 
