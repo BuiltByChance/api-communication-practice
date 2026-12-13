@@ -1,6 +1,6 @@
 # 02　把一次服务器回调推送到两个在线页面
 
-[← 上一章](../01-graphql/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-02)　·　[下一章 →](../03-rpc/README.md)
+[← 上一章](../01-graphql/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-02)　·　[下一章 →](../03-rpc/README.md)
 
 **验收目标**　写一个 Webhook 接收端、一个 WebSocket 订阅页，区分身份核验、消息去重、版本顺序与断线恢复。
 
@@ -19,6 +19,8 @@
 ## 先画三条线
 
 <a id="learn-w0602"></a>
+
+**先读懂这一步**　[实时通信](../../learn/real-time.md)
 
 <details>
 <summary>先修回顾与原始资料 · 实时通信</summary>
@@ -51,6 +53,8 @@
 ## Webhook 如何处理重复和乱序
 
 <a id="learn-w0604"></a>
+
+**先读懂这一步**　[Webhook](../../learn/webhook.md)
 
 <details>
 <summary>先修回顾与原始资料 · Webhook</summary>
@@ -155,6 +159,8 @@ server.listen(8332,'127.0.0.1',()=>console.log(origin));
 
 <a id="learn-w0603"></a>
 
+**先读懂这一步**　[WebSocket](../../learn/websocket.md)
+
 <details>
 <summary>先修回顾与原始资料 · WebSocket</summary>
 
@@ -168,7 +174,7 @@ server.listen(8332,'127.0.0.1',()=>console.log(origin));
 
 ```html
 <!doctype html><html lang="zh-CN"><meta charset="utf-8">
-<title>在线库存</title>
+<link rel="icon" href="data:,"><title>在线库存</title>
 <h1>在线库存</h1>
 <p id="state" role="status">连接中</p>
 <ol id="events"></ol>
@@ -265,4 +271,4 @@ connect();
 
 ---
 
-[← 上一章](../01-graphql/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-02)　·　[下一章 →](../03-rpc/README.md)
+[← 上一章](../01-graphql/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-02)　·　[下一章 →](../03-rpc/README.md)

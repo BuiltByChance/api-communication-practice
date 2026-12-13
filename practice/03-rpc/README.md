@@ -1,6 +1,6 @@
 # 03　从一个字段编号到一次有截止时间的远程调用
 
-[← 上一章](../02-events/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-03)
+[← 上一章](../02-events/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-03)
 
 **验收目标**　定义服务、生成调用代码、执行一元与流式调用，解释资源缺失和截止超时为什么要分开处理。
 
@@ -19,6 +19,8 @@
 ## 写一份可演进的协议
 
 <a id="learn-w0608"></a><a id="learn-w0609"></a>
+
+**先读懂这一步**　[Protobuf](../../learn/protobuf.md)　·　[.proto 文件](../../learn/proto-file.md)
 
 <details>
 <summary>先修回顾与原始资料 · Protobuf / .proto 文件</summary>
@@ -69,6 +71,8 @@ service Catalog {
 ## 注册服务与调用桩
 
 <a id="learn-w0605"></a><a id="learn-w0606"></a>
+
+**先读懂这一步**　[RPC](../../learn/rpc.md)　·　[gRPC](../../learn/grpc.md)
 
 <details>
 <summary>先修回顾与原始资料 · RPC / gRPC</summary>
@@ -150,6 +154,8 @@ if __name__=='__main__':
 ## 单独看 HTTP/2 的流
 
 <a id="learn-w0607"></a>
+
+**先读懂这一步**　[HTTP/2](../../learn/http2.md)
 
 <details>
 <summary>先修回顾与原始资料 · HTTP/2</summary>
@@ -299,4 +305,4 @@ try {
 
 ---
 
-[← 上一章](../02-events/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-03)
+[← 上一章](../02-events/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-03)

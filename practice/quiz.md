@@ -1,6 +1,6 @@
 # 查询、推送与远程调用 · 自测
 
-[回到专题首页](../README.md)　·　[按词找练习](index.md)
+[从头学](../learn/README.md)　·　[基础语法](../learn/basics/README.md)　·　[回到专题首页](../README.md)　·　[按词找练习](index.md)
 
 先回答，再展开核对。能解释原理后，回到对应小节，改动一个输入或条件，预测并检查结果。
 
@@ -15,7 +15,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[GraphQL](01-graphql/README.md#learn-w0601)**　以类型系统定义可查询的字段、参数和关系。客户端在操作中写出选择集，服务端解析并执行各字段，按所选形状组织结果。
+**[GraphQL](../learn/graphql.md)**　以类型系统定义可查询的字段、参数和关系。客户端在操作中写出选择集，服务端解析并执行各字段，按所选形状组织结果。
 
 请求 `{ book(id: "7") { title } }` 只选择书名。可空字段解析失败时，响应中可能同时有部分 data 和 errors。
 
@@ -34,7 +34,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[实时通信（Real-time Communication）](02-events/README.md#learn-w0602)**　围绕事件发生到接收者可见的时延设计更新方式。可定时轮询、建立持续的服务器推送流，或使用双向通道。
+**[实时通信（Real-time Communication）](../learn/real-time.md)**　围绕事件发生到接收者可见的时延设计更新方式。可定时轮询、建立持续的服务器推送流，或使用双向通道。
 
 借阅余量每 30 秒刷新一次可以用轮询，等待归还通知可用服务器发送事件，协作批注需要来回交换消息。
 
@@ -49,7 +49,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[Webhook（Webhooks）](02-events/README.md#learn-w0604)**　事件提供方在事件发生时向订阅方预先配置的 URL 发 HTTP 回调。接收方提供可访问的端点，不必一直轮询。
+**[Webhook（Webhooks）](../learn/webhook.md)**　事件提供方在事件发生时向订阅方预先配置的 URL 发 HTTP 回调。接收方提供可访问的端点，不必一直轮询。
 
 图书归还后，平台回调通知服务。接收方验证来源，用事件标识去重，可靠入队后快速响应，再异步处理。
 
@@ -64,7 +64,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[WebSocket（WebSockets）](02-events/README.md#learn-w0603)**　客户端与服务器建立连接后，双方可主动发送文本或二进制消息。经典握手通过 HTTP/1.1 升级协议，随后使用 WebSocket 帧。
+**[WebSocket（WebSockets）](../learn/websocket.md)**　客户端与服务器建立连接后，双方可主动发送文本或二进制消息。经典握手通过 HTTP/1.1 升级协议，随后使用 WebSocket 帧。
 
 两名读者协作标注同一页面。客户端发送标注变化，服务器将新版本号推送给在线的另一方。
 
@@ -83,7 +83,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[Protobuf（Protocol Buffers）](03-rpc/README.md#learn-w0608)**　跨语言结构化数据序列化机制。消息按字段编号与线类型编码，收发双方根据模式解释字段，常配合生成代码使用。
+**[Protobuf（Protocol Buffers）](../learn/protobuf.md)**　跨语言结构化数据序列化机制。消息按字段编号与线类型编码，收发双方根据模式解释字段，常配合生成代码使用。
 
 旧客户端只知道字段 1，服务端新增字段 2 存放书名。兼容演进下，旧客户端通常能忽略未知字段并继续读取字段 1。
 
@@ -98,7 +98,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[.proto 文件](03-rpc/README.md#learn-w0609)**　定义消息、字段编号、类型、枚举与服务签名的源文件。编译器和插件可从同一份契约生成不同语言的消息类型及调用代码。
+**[.proto 文件](../learn/proto-file.md)**　定义消息、字段编号、类型、枚举与服务签名的源文件。编译器和插件可从同一份契约生成不同语言的消息类型及调用代码。
 
 在 proto3 中用 `message Book { string title = 1; }` 定义消息。删除旧编号 2 后可在消息中写 `reserved 2;` 防止后人误用。
 
@@ -113,7 +113,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[RPC（Remote Procedure Call）](03-rpc/README.md#learn-w0605)**　客户端通过本地代理封装参数，将调用送到另一进程执行，再解码结果。接口看起来像函数，实际跨越了进程或网络边界。
+**[RPC（Remote Procedure Call）](../learn/rpc.md)**　客户端通过本地代理封装参数，将调用送到另一进程执行，再解码结果。接口看起来像函数，实际跨越了进程或网络边界。
 
 调用借阅服务后等到截止时间仍无结果，可能是请求未到，也可能是写入已完成而响应晚到。
 
@@ -128,7 +128,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[gRPC](03-rpc/README.md#learn-w0606)**　基于服务定义生成客户端桩和服务端接口，常以 HTTP/2 传输 Protobuf 消息。支持一元、服务端流、客户端流和双向流调用。
+**[gRPC](../learn/grpc.md)**　基于服务定义生成客户端桩和服务端接口，常以 HTTP/2 传输 Protobuf 消息。支持一元、服务端流、客户端流和双向流调用。
 
 查一个书号可用一元调用，提交一个书单并陆续收到处理进度可用服务端流，双方持续互发标注可用双向流。
 
@@ -143,7 +143,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[HTTP/2](03-rpc/README.md#learn-w0607)**　将 HTTP 消息编码为帧，通过流标识在同一连接上交错传输多组请求和响应，使用头部压缩，并在连接和流层面实施流控。
+**[HTTP/2](../learn/http2.md)**　将 HTTP 消息编码为帧，通过流标识在同一连接上交错传输多组请求和响应，使用头部压缩，并在连接和流层面实施流控。
 
 封面与书名请求可使用不同流。接收方按流编号重组帧，不必等待大封面全部传完才接收书名。
 

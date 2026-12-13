@@ -1,5 +1,9 @@
 # 查询、推送与远程调用实战笔记
 
+先只取书名，再试着让变化自动送到另一端。每次记下是谁先发起、传的是什么、断开后要怎样恢复。
+
+**第一次学**　[从保存文件、运行命令开始](learn/basics/README.md)　·　[第 1 篇　GraphQL 从想看哪两列开始，写出能查书、借书的程序](learn/graphql.md)　·　[全部 9 篇讲解](learn/README.md)
+
 同一本书有四种不同的交互。读者查书想挑选字段，在线页面要立即知道数量变化，合作方只在发生归还时通知，内部服务希望按明确类型调用。每章都能独立运行，数据限定为本机练习用。
 
 **准备**　Node.js 24 与 npm，用于 GraphQL、WebSocket 和 HTTP/2。Python 3.11 至 3.13 用于 gRPC。首次安装依赖需要联网。
@@ -7,6 +11,22 @@
 [下载源码与笔记 ZIP](https://github.com/BuiltByChance/api-communication-practice/archive/refs/heads/main.zip)　·　[首次运行指南](https://github.com/BuiltByChance/web-protocols-review/blob/main/GETTING_STARTED.md)　·　[按词查找](practice/index.md)　·　[闭卷自测](practice/quiz.md)　·　[离线阅读](https://github.com/BuiltByChance/api-communication-practice/raw/refs/heads/main/workshop.html)　·　[18 个专题总目录](https://github.com/BuiltByChance/web-protocols-review/blob/main/WORKSHOPS.md)
 
 **3 章 · 9 个条目 · 9 道分项练习与对应解法 · 1 道改错挑战 · 1 项综合验收**
+
+## 按技术从头看
+
+先看讲解中的例子，合上答案自己改一个条件，再到配套实作对照源码。
+
+**01　让客户端选择字段并处理部分成功**
+
+[GraphQL](learn/graphql.md)
+
+**02　把一次服务器回调推送到两个在线页面**
+
+[实时通信](learn/real-time.md)　·　[WebSocket](learn/websocket.md)　·　[Webhook](learn/webhook.md)
+
+**03　从一个字段编号到一次有截止时间的远程调用**
+
+[RPC](learn/rpc.md)　·　[Protobuf](learn/protobuf.md)　·　[.proto 文件](learn/proto-file.md)　·　[HTTP/2](learn/http2.md)　·　[gRPC](learn/grpc.md)
 
 ## 第一次动手
 

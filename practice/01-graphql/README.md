@@ -1,6 +1,6 @@
 # 01　让客户端选择字段并处理部分成功
 
-[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-01)　·　[下一章 →](../02-events/README.md)
+[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-01)　·　[下一章 →](../02-events/README.md)
 
 **验收目标**　写出类型、查询、变更与解析器，判断查询校验失败、资源不存在和字段执行失败的不同结果。
 
@@ -15,6 +15,8 @@
 </details>
 
 <a id="learn-w0601"></a>
+
+**先读懂这一步**　[GraphQL](../../learn/graphql.md)
 
 <details>
 <summary>先修回顾与原始资料 · GraphQL</summary>
@@ -150,4 +152,4 @@ await run('{ books {title available} }');
 
 ---
 
-[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-01)　·　[下一章 →](../02-events/README.md)
+[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-01)　·　[下一章 →](../02-events/README.md)
