@@ -1,6 +1,8 @@
 # 函数、参数、返回值和回调，沿着一张票追一次
 
-[← 上一篇](thinking.md)　·　[基础目录](README.md)　·　[下一篇 →](js-data.md)
+[← 上一篇](thinking.md)　·　[基础目录](README.md)　·　[查术语与代码符号](symbols.md)　·　[下一篇 →](js-data.md)
+
+[先猜结果，再一步步核对](../walk.md#walk-callback)
 
 假设你有三个入口能改变购票数量。每处都抄一遍打折公式，改规则时容易少改一处。可以把「给我单价和数量，我来算应付」这一段动作取个名字。这样的可调用程序片段叫**函数**。
 
@@ -84,4 +86,4 @@ console.log(result);
 
 ---
 
-[← 上一篇](thinking.md)　·　[基础目录](README.md)　·　[下一篇 →](js-data.md)
+[先猜结果，再一步步核对](../walk.md#walk-callback)　·　[← 上一篇](thinking.md)　·　[基础目录](README.md)　·　[查术语与代码符号](symbols.md)　·　[下一篇 →](js-data.md)

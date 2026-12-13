@@ -1,6 +1,8 @@
 # Promise、then 和 await，弄清哪一句现在执行
 
-[← 上一篇](modules.md)　·　[基础目录](README.md)　·　[下一篇 →](python.md)
+[← 上一篇](modules.md)　·　[基础目录](README.md)　·　[查术语与代码符号](symbols.md)　·　[下一篇 →](python.md)
+
+[先猜结果，再一步步核对](../walk.md#walk-async)
 
 点「查库存」时，程序不会当场知道结果。它可以先把按钮改成「查询中」，等结果到达再显示 3 本。JavaScript 用 Promise 对象表示一次将来可能成功也可能失败的操作。先用计时器模拟等待，暂时不碰网络。
 
@@ -81,4 +83,4 @@ n 是 Promise 对象，尚未取出其中的数字。直接拿这个对象乘 2 
 
 ---
 
-[← 上一篇](modules.md)　·　[基础目录](README.md)　·　[下一篇 →](python.md)
+[先猜结果，再一步步核对](../walk.md#walk-async)　·　[← 上一篇](modules.md)　·　[基础目录](README.md)　·　[查术语与代码符号](symbols.md)　·　[下一篇 →](python.md)

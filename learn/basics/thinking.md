@@ -1,6 +1,8 @@
 # 读代码的第一步，先记下这一行执行后谁变成了什么
 
-[← 上一篇](network.md)　·　[基础目录](README.md)　·　[下一篇 →](functions.md)
+[← 上一篇](network.md)　·　[基础目录](README.md)　·　[查术语与代码符号](symbols.md)　·　[下一篇 →](functions.md)
+
+[先猜结果，再一步步核对](../walk.md#walk-price)
 
 假设两张票，每张 30 元，满 50 减 5。你在纸上会写出 `30 × 2 = 60`，所以付 55 元。程序要把你的判断写成电脑可以逐步执行的指令。第一件事是把「读到哪些值」「怎么算」「结果交给谁」分开。
 
@@ -90,4 +92,4 @@ console.log(Number('2') + 3);
 
 ---
 
-[← 上一篇](network.md)　·　[基础目录](README.md)　·　[下一篇 →](functions.md)
+[先猜结果，再一步步核对](../walk.md#walk-price)　·　[← 上一篇](network.md)　·　[基础目录](README.md)　·　[查术语与代码符号](symbols.md)　·　[下一篇 →](functions.md)

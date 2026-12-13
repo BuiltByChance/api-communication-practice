@@ -2,7 +2,7 @@
 
 [专题首页](../README.md)　·　[从头学](README.md)　·　[配套实作](../practice/03-rpc/README.md)　·　[独立练习](../practice/03-rpc/README.md#try-w0605)
 
-**第一次读代码**　[基础课](basics/README.md)　·　[Python 变量、缩进、列表、字典和循环](basics/python.md)　·　[Python 函数、导入、多个返回值和异常](basics/python-call.md)
+**第一次读代码**　[基础课](basics/README.md)　·　[术语和符号](basics/symbols.md)　·　[Python 变量、缩进、列表、字典和循环](basics/python.md)　·　[Python 函数、导入、多个返回值和异常](basics/python-call.md)
 
 **需要时回看**　[C/S 架构](https://github.com/BuiltByChance/browser-dom-practice/blob/main/learn/client-server.md)　·　[API](https://github.com/BuiltByChance/web-protocols-review/blob/main/learn/api.md)
 

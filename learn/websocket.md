@@ -2,7 +2,9 @@
 
 [专题首页](../README.md)　·　[从头学](README.md)　·　[配套实作](../practice/02-events/README.md)　·　[独立练习](../practice/02-events/README.md#try-w0603)
 
-**第一次读代码**　[基础课](basics/README.md)　·　[函数、参数、返回值、箭头与回调](basics/functions.md)　·　[对象、数组、循环、解构、map 与展开](basics/js-data.md)　·　[从本机地址到 HTTP 请求与 JSON 响应](basics/network.md)
+**第一次读代码**　[基础课](basics/README.md)　·　[术语和符号](basics/symbols.md)　·　[函数、参数、返回值、箭头与回调](basics/functions.md)　·　[对象、数组、循环、解构、map 与展开](basics/js-data.md)　·　[从本机地址到 HTTP 请求与 JSON 响应](basics/network.md)
+
+[先猜结果，再一步步核对](walk.md#walk-socket)
 
 **需要时回看**　[实时通信](real-time.md)　·　[异步](https://github.com/BuiltByChance/browser-dom-practice/blob/main/learn/asynchronous.md)　·　[JSON](https://github.com/BuiltByChance/browser-dom-practice/blob/main/learn/json.md)
 

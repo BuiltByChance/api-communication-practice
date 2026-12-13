@@ -1,6 +1,8 @@
 # 从一个值到一组书，读懂对象、数组、循环与解构
 
-[← 上一篇](functions.md)　·　[基础目录](README.md)　·　[下一篇 →](page.md)
+[← 上一篇](functions.md)　·　[基础目录](README.md)　·　[查术语与代码符号](symbols.md)　·　[下一篇 →](page.md)
+
+[先猜结果，再一步步核对](../walk.md#walk-data)
 
 一条书目既有名字又有价格，还要记录是否读完。三个互不相干的变量很容易对不上。JavaScript 可以用一个**对象**把同一本书的信息放在一起，用**数组**把许多本书按顺序放在一起。以下各段在同一个浏览器页面的控制台顺序执行。
 
@@ -100,4 +102,4 @@ console.log(books[0].read, changed[0].read, changed[1] === books[1]);
 
 ---
 
-[← 上一篇](functions.md)　·　[基础目录](README.md)　·　[下一篇 →](page.md)
+[先猜结果，再一步步核对](../walk.md#walk-data)　·　[← 上一篇](functions.md)　·　[基础目录](README.md)　·　[查术语与代码符号](symbols.md)　·　[下一篇 →](page.md)
