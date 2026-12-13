@@ -84,6 +84,25 @@ lambda 后面没有参数，冒号后是被调用时才执行的表达式。把�
 
 [gRPC 截止时间](https://grpc.io/docs/guides/deadlines/)　·　[Python 快速入门](https://grpc.io/docs/languages/python/quickstart/)
 
+## 换个情况，自己判断
+
+客户端只发一次书号，希望随后持续收到该书库存变化的多条结果。gRPC 的哪个接口形状符合？
+
+- **A**　输入单个请求，返回 stream Stock
+- **B**　普通请求返回一个 Stock 就能自动再发许多条
+- **C**　输入 stream Request，只回一个 Stock
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 A。** 响应端带 stream 表示服务可以先后发送多条结果，适合这里的一次订阅。
+
+**如果你选了 B**　一元调用只有一次响应。要持续观察就要选择正确的流式接口或另行请求。
+
+**如果你选了 C**　这是多次输入合成一次答复，方向和题目的需求相反。
+
+</details>
+
 ---
 
 **继续动手**　[从一个字段编号到一次有截止时间的远程调用](../practice/03-rpc/README.md)　·　[独立完成一道变式](../practice/03-rpc/README.md#try-w0606)

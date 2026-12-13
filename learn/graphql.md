@@ -140,6 +140,25 @@ first、second 是两次选择的别名，出现在 data 下的不同位置。�
 
 [GraphQL 类型与模式](https://graphql.org/learn/schema/)　·　[执行字段的过程](https://graphql.org/learn/execution/)　·　[结果与错误](https://graphql.org/learn/response/)
 
+## 换个情况，自己判断
+
+GraphQL 的 Book 类型有 id、title、price 三个字段。查询写 book(id: 7) { title }，正常返回时这本书的对象里有什么？
+
+- **A**　含 id 和 title
+- **B**　一定含有全部三个字段
+- **C**　只含 title
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 C。** 圆括号中是筛选参数，花括号内才是要求返回的字段。需要 id 也显示，就把它加进选择集。
+
+**如果你选了 A**　把用于定位书的 id 当成了已选的返回字段。输入参数不会自动进入结果对象。
+
+**如果你选了 B**　类型规定可选的字段，这次实际选择了哪些由操作决定。
+
+</details>
+
 ---
 
 **继续动手**　[让客户端选择字段并处理部分成功](../practice/01-graphql/README.md)　·　[独立完成一道变式](../practice/01-graphql/README.md#try-w0601)

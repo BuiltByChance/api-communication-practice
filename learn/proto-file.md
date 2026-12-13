@@ -71,6 +71,25 @@ python -m venv .venv
 
 [proto3 语言指南](https://protobuf.dev/programming-guides/proto3/)　·　[Python 的协议代码生成](https://grpc.io/docs/languages/python/quickstart/)
 
+## 换个情况，自己判断
+
+一份 .proto 定义中，旧字段 price = 3 已经弃用。团队准备用编号 3 表示完全不同的评分。更稳妥的做法是什么？
+
+- **A**　只换字段名字，继续用 3
+- **B**　保留旧编号不用，给评分新的编号
+- **C**　每次发布按字段新顺序把所有编号重排
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** 历史消息仍可能存在。保留编号能避免把旧值当成另一层含义并防止再次误用。
+
+**如果你选了 A**　二进制解码首先看编号，名字改了也可能把两种值混在一起。
+
+**如果你选了 C**　编号本身就是通信约定的一部分，重排会破坏已有消息的解释。
+
+</details>
+
 ---
 
 **继续动手**　[从一个字段编号到一次有截止时间的远程调用](../practice/03-rpc/README.md)　·　[独立完成一道变式](../practice/03-rpc/README.md#try-w0609)

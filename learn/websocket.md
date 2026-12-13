@@ -65,6 +65,25 @@ addEventListener 先登记行为。引号里的 open、message、close 是事件
 
 [浏览器 WebSocket 客户端的生命周期](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API/Writing_WebSocket_client_applications)
 
+## 换个情况，自己判断
+
+连接打开后 live.send("snapshot") 已经正常返回。此刻可以肯定什么？
+
+- **A**　服务端已经算好了库存
+- **B**　下一条消息一定就是这次请求的结果
+- **C**　这次调用把待发数据交给了本地连接
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 C。** 发送和接收分属不同阶段。想知道服务是否处理成功，要看明确的响应或确认消息。
+
+**如果你选了 A**　本地发送调用返回不代表远端已经运行了业务代码。
+
+**如果你选了 B**　双向通道也可以出现其他通知，需要协议约定来区分它们。
+
+</details>
+
 ---
 
 **继续动手**　[把一次服务器回调推送到两个在线页面](../practice/02-events/README.md)　·　[独立完成一道变式](../practice/02-events/README.md#try-w0603)
