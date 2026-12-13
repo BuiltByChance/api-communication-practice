@@ -6,6 +6,14 @@
 
 **实测**　Node.js 24 与 GraphQL.js 16.15，在进程内执行 7 个操作
 
+<details>
+<summary>本章文件 · 2 份</summary>
+
+- [demo.mjs](demo.mjs)
+- [package.json](package.json)
+
+</details>
+
 <a id="learn-w0601"></a>
 
 <details>
@@ -13,7 +21,7 @@
 
 **GraphQL**　以类型系统定义可查询的字段、参数和关系。客户端在操作中写出选择集，服务端解析并执行各字段，按所选形状组织结果。
 
-[graphql.org](https://graphql.org/learn/queries/)　·　[spec.graphql.org](https://spec.graphql.org/September2025/#sec-Response)
+[graphql.org](https://graphql.org/learn/queries/)　·　[spec.graphql.org](https://spec.graphql.org/September2025/#sec-Response)　·　[独立练习](#try-w0601)
 
 </details>
 
@@ -21,7 +29,7 @@
 
 ## 先约定类型
 
-把书号设计成 ID，把数量设计为 Int。`Book!` 表示该处不能返回 null；`[Book!]!` 表示列表和每一项都不可为 null，但允许空数组。单本查询可能没有记录，所以 `book(id:ID!):Book` 允许为空。公告来自一个可能短时不可用的依赖，因此 notice 故意可空。
+把书号设计成 ID，把数量设计为 Int。`Book!` 表示该处不能返回 null。`[Book!]!` 表示列表和每一项都不可为 null，但允许空数组。单本查询可能没有记录，所以 `book(id:ID!):Book` 允许为空。公告来自一个可能短时不可用的依赖，因此 notice 故意可空。
 
 ```graphql
 query Detail($id: ID!) {
@@ -108,7 +116,7 @@ assert.equal((await run(query)).data.book.available,0);
 <details>
 <summary>核对查询与成本</summary>
 
-在脚本最后添加：
+把以下查询加到脚本结尾，检查字段选择。
 
 ```js
 await run('{ first:book(id:"b1"){title} second:book(id:"b2"){title} }');
@@ -120,6 +128,25 @@ await run('{ books {title available} }');
 </details>
 
 参阅 [Schema](https://graphql.org/learn/schema/)、[查询校验](https://graphql.org/learn/validation/)、[Mutation](https://graphql.org/learn/mutations/) 和 [GraphQL.js 入门](https://www.graphql-js.org/docs/getting-started/)。
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-w0601"></a>
+
+### GraphQL
+
+从同一条 b1 内读 title 和会失败的 notice。把 notice 从 String 改成 String! 会改变哪一层结果？
+
+<details>
+<summary>核对做法与结果</summary>
+
+原来只是 notice 为 null，错误路径指向 book、notice，title 仍可用。改成非空后失败沿父级传播到可空的 book。把字段名故意拼错再比较，校验阶段就没有 data。
+
+[回看讲解](#learn-w0601)
+
+</details>
 
 ---
 

@@ -6,6 +6,16 @@
 
 **实测**　Node.js 24、ws 8，两页 Chrome 同时接收、重连和重复投递
 
+<details>
+<summary>本章文件 · 4 份</summary>
+
+- [index.html](index.html)
+- [package.json](package.json)
+- [send.mjs](send.mjs)
+- [server.mjs](server.mjs)
+
+</details>
+
 ## 先画三条线
 
 <a id="learn-w0602"></a>
@@ -15,7 +25,7 @@
 
 **实时通信（Real-time Communication）**　围绕事件发生到接收者可见的时延设计更新方式。可定时轮询、建立持续的服务器推送流，或使用双向通道。
 
-[MDN · 1](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events)　·　[MDN · 2](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API)
+[MDN · 1](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events)　·　[MDN · 2](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API)　·　[独立练习](#try-w0602)
 
 </details>
 
@@ -47,7 +57,7 @@
 
 **Webhook（Webhooks）**　事件提供方在事件发生时向订阅方预先配置的 URL 发 HTTP 回调。接收方提供可访问的端点，不必一直轮询。
 
-[GitHub Docs · 1](https://docs.github.com/en/webhooks/about-webhooks)　·　[GitHub Docs · 2](https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks)
+[GitHub Docs · 1](https://docs.github.com/en/webhooks/about-webhooks)　·　[GitHub Docs · 2](https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks)　·　[独立练习](#try-w0604)
 
 </details>
 
@@ -139,7 +149,7 @@ server.listen(8332,'127.0.0.1',()=>console.log(origin));
 
 向接收端送入顺序为 1、1、3、2 的**完整快照**。相同 event 表示重复送达，同一书目下的 version 决定内容新旧。新事件不一定带来更新的状态。若消息是「余量加一」的增量，直接跳过版本 2 会丢操作，应先补齐缺口或重取可信快照。
 
-示例只在内存中去重，重启后会丢。真实接收端应先可靠保存事件、对事件标识做唯一约束，再确认接收。耗时工作放到后台；去重记录与业务状态应有一致的提交边界，不能标成已处理后再丢掉业务写入。
+示例只在内存中去重，重启后会丢。真实接收端应先可靠保存事件、对事件标识做唯一约束，再确认接收。耗时工作放到后台。去重记录与业务状态应有一致的提交边界，不能标成已处理后再丢掉业务写入。
 
 ## WebSocket 如何补上离线时间
 
@@ -150,7 +160,7 @@ server.listen(8332,'127.0.0.1',()=>console.log(origin));
 
 **WebSocket（WebSockets）**　客户端与服务器建立连接后，双方可主动发送文本或二进制消息。经典握手通过 HTTP/1.1 升级协议，随后使用 WebSocket 帧。
 
-[RFC 6455 §1.2](https://www.rfc-editor.org/rfc/rfc6455.html#section-1.2)
+[RFC 6455 §1.2](https://www.rfc-editor.org/rfc/rfc6455.html#section-1.2)　·　[独立练习](#try-w0603)
 
 </details>
 
@@ -187,7 +197,7 @@ connect();
 </script></html>
 ```
 
-客户端发起握手，建立后再发送 snapshot。服务端通过 message 事件取得指令，给该连接发送当前快照；更新时则遍历处于 OPEN 的连接广播。经典 HTTP/1.1 握手可以在 Network 看到 101，后续每条消息不需要重新发一次 GET。生产网页用 HTTPS 和 wss，校验来源只是外围条件，还需验证用户身份及其订阅权限。
+客户端发起握手，建立后再发送 snapshot。服务端通过 message 事件取得指令，给该连接发送当前快照。更新时则遍历处于 OPEN 的连接广播。经典 HTTP/1.1 握手可以在 Network 看到 101，后续每条消息不需要重新发一次 GET。生产网页用 HTTPS 和 wss，校验来源只是外围条件，还需验证用户身份及其订阅权限。
 
 断线后新连接不会沿用旧连接的消息位置。本例每次都取得最新状态，所以适合「只看当前余量」。若要保留每一次归还，必须保存事件历史并携带上次确认位置，或在缺口出现时补读。在线列表只显示最近到达的数据，不代替真正的库存扣减。
 
@@ -203,6 +213,55 @@ connect();
 </details>
 
 参阅 [浏览器 WebSocket 客户端](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API/Writing_WebSocket_client_applications)、[ws 广播示例](https://github.com/websockets/ws)、[GitHub 回调签名校验示例](https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries)。
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-w0602"></a>
+
+### 实时通信（Real-time Communication）
+
+设计库存只允许陈旧 5 秒的列表页。比较定时查询、长连接推送和服务器回调各能覆盖哪段链路。
+
+<details>
+<summary>核对做法与结果</summary>
+
+画出来源系统、应用服务与浏览器三个位置。服务器回调把变更送给应用，长连接将新快照交给在线页面。断开后可补读并显示最后更新时间，定时查询还要计入网络延迟。
+
+[回看讲解](#learn-w0602)
+
+</details>
+
+<a id="try-w0604"></a>
+
+### Webhook（Webhooks）
+
+发送四次合成回调，事件编号重复一次、最后一次版本倒退。说清为什么只改两次库存。
+
+<details>
+<summary>核对做法与结果</summary>
+
+原始正文先通过来源校验，按事件编号识别重复，再按业务版本拒绝旧值。检查 updated、duplicate、updated、old，最终版本 3，余量 2。多实例时内存集合要换成持久去重和原子写入。
+
+[回看讲解](#learn-w0604)
+
+</details>
+
+<a id="try-w0603"></a>
+
+### WebSocket（WebSockets）
+
+同时开两页，断开其中一页，触发新库存，再让它重连。列出必须恢复的两个字段。
+
+<details>
+<summary>核对做法与结果</summary>
+
+检查 /live 连接。服务应立即给重连者发 version 与 left 的已知快照，在线者收到后续新值。只依赖断开期间的推送会丢更新，检查页面有没有重新订阅。
+
+[回看讲解](#learn-w0603)
+
+</details>
 
 ---
 

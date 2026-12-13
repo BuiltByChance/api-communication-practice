@@ -6,6 +6,16 @@
 
 **实测**　Python gRPC 1.86、本地生成的消息类与桩，另用 Node.js 24 验证 HTTP/2 并发流
 
+<details>
+<summary>本章文件 · 4 份</summary>
+
+- [books.proto](books.proto)
+- [demo.py](demo.py)
+- [http2.mjs](http2.mjs)
+- [requirements.txt](requirements.txt)
+
+</details>
+
 ## 写一份可演进的协议
 
 <a id="learn-w0608"></a><a id="learn-w0609"></a>
@@ -15,11 +25,11 @@
 
 **Protobuf（Protocol Buffers）**　跨语言结构化数据序列化机制。消息按字段编号与线类型编码，收发双方根据模式解释字段，常配合生成代码使用。
 
-[protobuf.dev · 1](https://protobuf.dev/overview/)　·　[protobuf.dev · 2](https://protobuf.dev/programming-guides/proto3/#updating)
+[protobuf.dev · 1](https://protobuf.dev/overview/)　·　[protobuf.dev · 2](https://protobuf.dev/programming-guides/proto3/#updating)　·　[独立练习](#try-w0608)
 
 **.proto 文件**　定义消息、字段编号、类型、枚举与服务签名的源文件。编译器和插件可从同一份契约生成不同语言的消息类型及调用代码。
 
-[protobuf.dev](https://protobuf.dev/programming-guides/proto3/#reserved-field-numbers)
+[protobuf.dev](https://protobuf.dev/programming-guides/proto3/#reserved-field-numbers)　·　[独立练习](#try-w0609)
 
 </details>
 
@@ -65,11 +75,11 @@ service Catalog {
 
 **RPC（Remote Procedure Call）**　客户端通过本地代理封装参数，将调用送到另一进程执行，再解码结果。接口看起来像函数，实际跨越了进程或网络边界。
 
-[grpc.io](https://grpc.io/docs/what-is-grpc/core-concepts/)　·　[RFC 5531](https://www.rfc-editor.org/rfc/rfc5531.html)
+[grpc.io](https://grpc.io/docs/what-is-grpc/core-concepts/)　·　[RFC 5531](https://www.rfc-editor.org/rfc/rfc5531.html)　·　[独立练习](#try-w0605)
 
 **gRPC**　基于服务定义生成客户端桩和服务端接口，常以 HTTP/2 传输 Protobuf 消息。支持一元、服务端流、客户端流和双向流调用。
 
-[grpc.io · 1](https://grpc.io/docs/what-is-grpc/core-concepts/)　·　[grpc.io · 2](https://grpc.io/docs/what-is-grpc/introduction/)
+[grpc.io · 1](https://grpc.io/docs/what-is-grpc/core-concepts/)　·　[grpc.io · 2](https://grpc.io/docs/what-is-grpc/introduction/)　·　[独立练习](#try-w0606)
 
 </details>
 
@@ -146,7 +156,7 @@ if __name__=='__main__':
 
 **HTTP/2**　将 HTTP 消息编码为帧，通过流标识在同一连接上交错传输多组请求和响应，使用头部压缩，并在连接和流层面实施流控。
 
-[RFC 9113 §5](https://www.rfc-editor.org/rfc/rfc9113.html#section-5)
+[RFC 9113 §5](https://www.rfc-editor.org/rfc/rfc9113.html#section-5)　·　[独立练习](#try-w0607)
 
 </details>
 
@@ -193,7 +203,7 @@ try {
 }
 ```
 
-只创建一个会话，先请求 /cover，再请求 /title。服务端分别延迟 160 与 5 毫秒。正常输出先 stream 3 /title，再 stream 1 /cover，sessions 为 1。同一连接用流 ID 区分响应，帧可以交错传输。一个流先提交，不必先完成。HTTP/2 还有头部压缩和流控；使用 TCP 时，底层丢包仍可能拖累多条流。gRPC 在常见原生传输中还规定自己的消息边界和调用状态，不能用普通 JSON GET 替代生成桩。
+只创建一个会话，先请求 /cover，再请求 /title。服务端分别延迟 160 与 5 毫秒。正常输出先 stream 3 /title，再 stream 1 /cover，sessions 为 1。同一连接用流 ID 区分响应，帧可以交错传输。一个流先提交，不必先完成。HTTP/2 还有头部压缩和流控。使用 TCP 时，底层丢包仍可能拖累多条流。gRPC 在常见原生传输中还规定自己的消息边界和调用状态，不能用普通 JSON GET 替代生成桩。
 
 ## 兼容性实验
 
@@ -207,6 +217,85 @@ try {
 </details>
 
 参考 [Protobuf 编码](https://protobuf.dev/programming-guides/encoding/)、[Python 快速开始](https://grpc.io/docs/languages/python/quickstart/)、[服务与流](https://grpc.io/docs/languages/python/basics/)、[截止时间](https://grpc.io/docs/guides/deadlines/) 和 [HTTP/2 API](https://nodejs.org/api/http2.html)。
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-w0608"></a>
+
+### Protobuf（Protocol Buffers）
+
+对比 optional available 未设置与显式等于 0。数值都读成 0 时怎样保留业务差异？
+
+<details>
+<summary>核对做法与结果</summary>
+
+构建两条消息，分别用 `HasField("available")` 与序列化结果核对。一个缺失，一个明确为零。若使用不跟踪存在性的普通 proto3 标量，无法仅凭默认读值还原原意。
+
+[回看讲解](#learn-w0608)
+
+</details>
+
+<a id="try-w0609"></a>
+
+### .proto 文件
+
+给 Book 增加可选作者字段，旧样本仍要能读取。能否使用编号 3？
+
+<details>
+<summary>核对做法与结果</summary>
+
+保留原标签并遵守 reserved，使用新编号，例如 `optional string author = 5;`。重新生成消息与服务代码，旧数据读到未设置。比较字段名变化与编号变化对二进制兼容的影响。
+
+[回看讲解](#learn-w0609)
+
+</details>
+
+<a id="try-w0605"></a>
+
+### RPC（Remote Procedure Call）
+
+把 Get 的超时和没有此书分别显示在前端。未知结果的写请求能否按读取方式直接重试？
+
+<details>
+<summary>核对做法与结果</summary>
+
+查询不存在按缺失展示，超时表示没在时限内得到结果，不能推断对端一定没有执行。写入应先有业务幂等约定，限定总时间和次数，再决定是否重新提交。
+
+[回看讲解](#learn-w0605)
+
+</details>
+
+<a id="try-w0606"></a>
+
+### gRPC
+
+在现成 Catalog 上新增一个取书名的一元调用，并对照 Watch 的返回方式。
+
+<details>
+<summary>核对做法与结果</summary>
+
+在协议声明 rpc，生成桩，在服务实现注册方法，客户端设置合理截止时间。单次调用得到一条消息，Watch 逐条消费。验证未知编号的 NOT_FOUND 和短时限的 DEADLINE_EXCEEDED。
+
+[回看讲解](#learn-w0606)
+
+</details>
+
+<a id="try-w0607"></a>
+
+### HTTP/2
+
+把 http2.mjs 里慢速路径改成 /title，更新断言。两次请求需要几次会话？
+
+<details>
+<summary>核对做法与结果</summary>
+
+保留同一个 client，把延迟和预期完成顺序一起调换。日志应出现一个会话、两个不同流编号、/cover 先完成。并发流可以交错，不能据此断言底层传输丢包对其他流没有影响。
+
+[回看讲解](#learn-w0607)
+
+</details>
 
 ---
 

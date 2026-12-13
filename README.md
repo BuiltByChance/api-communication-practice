@@ -4,7 +4,17 @@
 
 **准备**　Node.js 24 与 npm，用于 GraphQL、WebSocket 和 HTTP/2。Python 3.11 至 3.13 用于 gRPC。首次安装依赖需要联网。
 
-[下载源码与笔记 ZIP](https://github.com/BuiltByChance/api-communication-practice/archive/refs/heads/main.zip)　·　[按词查找](practice/index.md)　·　[闭卷自测](practice/quiz.md)　·　[系列目录](https://github.com/BuiltByChance/web-protocols-review)
+[下载源码与笔记 ZIP](https://github.com/BuiltByChance/api-communication-practice/archive/refs/heads/main.zip)　·　[按词查找](practice/index.md)　·　[闭卷自测](practice/quiz.md)　·　[离线阅读](https://github.com/BuiltByChance/api-communication-practice/raw/refs/heads/main/workshop.html)　·　[18 个专题总目录](https://github.com/BuiltByChance/web-protocols-review/blob/main/WORKSHOPS.md)
+
+**3 章 · 9 个条目 · 9 道分项练习与对应解法 · 1 项综合验收**
+
+## 第一次动手
+
+从仓库下载 ZIP 并解压。准备 Node.js 24 与 npm，进入 [practice/01-graphql](practice/01-graphql/README.md)。
+
+`npm install --ignore-scripts`，再执行 `npm test`
+
+**通过条件**　检查正常、缺失、错误字段和部分成功。最后余量为零。
 
 ## 把查询、在线通知、服务器回调和内部调用连起来
 
@@ -30,3 +40,11 @@
 ## 怎样核对
 
 每章开头注明实际验证的环境和边界。章内可展开概念回顾和原始资料。示例使用练习数据，真实系统还需根据版本、权限、容量与部署环境核对。
+
+**离线复习**　解压后打开 `workshop.html`，可按关键词找讲解、复制代码、做题并在本机记录进度。首次装依赖和查阅外部资料可能需要网络。
+
+## 接着练
+
+[10　Node.js 服务与数据访问](https://github.com/BuiltByChance/node-web-practice)　·　[11　微服务、网关与反向代理](https://github.com/BuiltByChance/distributed-services-practice)
+
+[跨专题总目录](https://github.com/BuiltByChance/web-protocols-review/blob/main/WORKSHOPS.md)　·　[双窗口综合项目](https://github.com/BuiltByChance/web-protocols-review/blob/main/practice/project/README.md)
